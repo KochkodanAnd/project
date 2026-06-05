@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMP Stego Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>BMP Stego Generator</h1>
+        <p>Генерація BMP-зображень та приховане передавання повідомлень</p>
+      </div>
+      <button id="logoutBtn" class="secondary hidden">Вийти</button>
+    </header>
+
+    <main>
+      <section id="authPanel" class="card auth-card">
+        <h2>Авторизація</h2>
+        <p class="muted">
+          Введіть ім’я користувача і пароль. Якщо такого користувача ще немає,
+          він буде створений автоматично.
+        </p>
+
+        <label>Ім’я користувача</label>
+        <input id="usernameInput" type="text" placeholder="Введіть логін" />
+
+        <label>Пароль</label>
+        <input id="passwordInput" type="password" placeholder="Введіть пароль" />
+
+        <button id="loginBtn">Увійти / Зареєструватися</button>
+        <p id="authMessage" class="message"></p>
+      </section>
+
+      <section id="workPanel" class="hidden">
+        <div class="grid">
+          <section class="card">
+            <h2>1. BMP-файл</h2>
+            <p class="muted">
+              Оберіть 24-розрядний BMP-файл. Його заголовок і розміри будуть
+              використані для створення нового BMP.
+            </p>
+
+            <input id="bmpInput" type="file" accept=".bmp,image/bmp" />
+            <div id="fileInfo" class="info-box">Файл ще не вибрано.</div>
+
+            <canvas id="previewCanvas"></canvas>
+          </section>
+
+          <section class="card">
+            <h2>2. Створення нової бітової карти</h2>
+
+            <label>Спосіб побудови</label>
+            <select id="patternSelect">
+              <option value="waves">Хвильовий градієнт</option>
+              <option value="circles">Кола від центру</option>
+              <option value="checker">Шахово-координатний візерунок</option>
+            </select>
+
+            <label>Кольорова комбінація</label>
+            <select id="paletteSelect">
+              <option value="bluePink">Синьо-рожева</option>
+              <option value="greenYellow">Зелено-жовта</option>
+              <option value="fire">Вогняна</option>
+            </select>
+
+            <button id="generateBtn">Згенерувати BMP</button>
+            <button id="saveGeneratedBtn" class="secondary">Зберегти створений BMP</button>
+
+            <div class="note">
+              Можна продовжувати роботу з тим самим файлом або вибрати інший BMP у будь-який момент.
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>3. Приховане повідомлення</h2>
+
+            <label>Повідомлення для вкладення</label>
+            <textarea id="messageInput" rows="5" placeholder="Введіть коротке повідомлення..."></textarea>
+
+            <button id="embedBtn">Вкласти повідомлення у BMP</button>
+            <button id="saveStegoBtn" class="secondary">Зберегти BMP з повідомленням</button>
+
+            <hr />
+
+            <button id="extractBtn">Отримати повідомлення з BMP</button>
+
+            <label>Отримане повідомлення</label>
+            <textarea id="extractedOutput" rows="5" readonly></textarea>
+          </section>
+
+          <section class="card">
+            <h2>4. Пам’ять користувача</h2>
+            <p class="muted">
+              Для авторизованого користувача програма пам’ятає 3 останні файли,
+              режими, вкладені та отримані повідомлення.
+            </p>
+
+            <div class="history">
+              <h3>Останні BMP-файли</h3>
+              <ul id="filesHistory"></ul>
+
+              <h3>Останні режими</h3>
+              <ul id="modesHistory"></ul>
+
+              <h3>Вкладені повідомлення</h3>
+              <ul id="embeddedHistory"></ul>
+
+              <h3>Отримані повідомлення</h3>
+              <ul id="extractedHistory"></ul>
+            </div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Довідка</h2>
+          <div class="help-buttons">
+            <button data-modal="instruction">Інструкція користувача</button>
+            <button data-modal="about">Про програму</button>
+            <button data-modal="authors">Про авторів</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close">×</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalText"></div>
+    </div>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/bmp.js"></script>
+  <script src="js/patterns.js"></script>
+  <script src="js/steganography.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
